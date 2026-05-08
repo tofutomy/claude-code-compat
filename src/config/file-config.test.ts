@@ -28,7 +28,9 @@ describe("claude-code-compat file config", () => {
       join(userConfigDir, "claude-code-compat.json"),
       JSON.stringify({
         mcp: false,
-        disabled_mcps: ["websearch"],
+        mcp_override: {
+          websearch: false,
+        },
         commands: false,
         skills: true,
       }, null, 2),
@@ -39,7 +41,10 @@ describe("claude-code-compat file config", () => {
         // project wins
         "commands": true,
         "agents": false,
-        "disabled_mcps": ["context7", "grep_app"]
+        "mcp_override": {
+          "context7": false,
+          "grep_app": true
+        }
       }`,
     )
 
@@ -49,7 +54,10 @@ describe("claude-code-compat file config", () => {
     expect(config.commands).toBe(true)
     expect(config.skills).toBe(true)
     expect(config.agents).toBe(false)
-    expect(config.disabled_mcps).toEqual(["context7", "grep_app"])
+    expect(config.mcp_override).toEqual({
+      context7: false,
+      grep_app: true,
+    })
   })
 
   test("#given project directory #when resolving config paths #then it uses old locations with new basename", () => {

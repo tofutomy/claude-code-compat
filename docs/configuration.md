@@ -13,12 +13,12 @@ Project values override user values.
 
 ### mcp
 
-Boolean master switch for Claude-style MCP loading.
+Boolean default value for Claude-style MCP loading.
 
-### disabled_mcps
+### mcp_override
 
-Array of MCP names to skip.
-Only applies when mcp=true.
+Record of MCP name to boolean.
+Entries listed here override the top-level mcp value for matching MCP names.
 
 ### commands
 
@@ -38,15 +38,16 @@ Boolean master switch for the Claude-style hook chain.
 
 ### plugins
 
-Boolean master switch for plugin-scoped assets.
+Boolean default value for plugin-scoped assets.
 
 ### plugins_override
 
 Record of plugin-name to boolean.
-Only applies when plugins=true.
+Entries listed here override the top-level plugins value for matching plugin names.
 
 ## Behavior summary
 
-- mcp=false disables all MCP loading regardless of disabled_mcps.
-- plugins=false disables plugin commands, plugin skills, plugin agents, and plugin MCPs.
-- plugins_override is a per-plugin allow or deny list applied during plugin discovery.
+- mcp provides the default enabled state for discovered MCP servers.
+- mcp_override overrides the default mcp value for matching MCP names.
+- plugins provides the default enabled state for discovered plugin-scoped assets.
+- plugins_override overrides the default plugins value for matching plugin names.

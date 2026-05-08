@@ -50,6 +50,7 @@ function getCacheKey(options?: PluginLoaderOptions): string {
     .sort(([leftKey], [rightKey]) => leftKey.localeCompare(rightKey))
 
   return JSON.stringify({
+    defaultPluginEnabled: options?.defaultPluginEnabled ?? true,
     enabledPluginsOverride: overrideEntries,
     pluginsHomeOverride: options?.pluginsHomeOverride ?? null,
   })

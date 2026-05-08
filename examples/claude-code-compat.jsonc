@@ -1,5 +1,5 @@
 {
-  // Master switches
+  // Top-level defaults and category switches
   "hooks": true,
   "commands": true,
   "skills": true,
@@ -7,13 +7,13 @@
   "mcp": true,
   "plugins": true,
 
-  // Only used when mcp=true
-  "disabled_mcps": [
-    "websearch",
-    "context7"
-  ],
+  // Per-MCP overrides. Names not listed here use the top-level "mcp" value.
+  "mcp_override": {
+    "websearch": false,
+    "context7": true
+  },
 
-  // Only used when plugins=true
+  // Per-plugin overrides. Names not listed here use the top-level "plugins" value.
   "plugins_override": {
     "ralph-loop@claude-plugins-official": true,
     "playwright@claude-plugins-official": false

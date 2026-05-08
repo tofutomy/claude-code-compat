@@ -128,6 +128,7 @@ export interface ClaudeSettings {
 export interface PluginLoaderOptions {
   pluginsHomeOverride?: string
   loadPluginManifestOverride?: (installPath: string) => PluginManifest | null
+  defaultPluginEnabled?: boolean
   enabledPluginsOverride?: Record<string, boolean>
 }
 

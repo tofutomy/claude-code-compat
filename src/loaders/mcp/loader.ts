@@ -19,6 +19,11 @@ interface McpConfigPath {
   scope: McpScope
 }
 
+export interface McpLoaderOptions {
+  defaultMcpEnabled?: boolean
+  mcpOverride?: Record<string, boolean>
+}
+
 function getMcpConfigPaths(): McpConfigPath[] {
   // 保持和 Claude Code 现有查找顺序一致：
   // 用户级 -> Claude 配置目录 -> 项目根 -> 项目本地 .claude 目录。
@@ -89,14 +94,15 @@ export function getSystemMcpServerNames(): Set<string> {
 }
 
 export async function loadMcpConfigs(
-  disabledMcps: string[] = [],
+  options?: McpLoaderOptions,
 ): Promise<McpLoadResult> {
   // 这里按路径顺序依次加载，后面的同名配置会覆盖前面的结果，
   // 和当前主包行为保持一致，减少迁移期间的语义变化。
   const servers: McpLoadResult["servers"] = {}
   const loadedServers: LoadedMcpServer[] = []
   const paths = getMcpConfigPaths()
-  const disabledSet = new Set(disabledMcps)
+  const defaultMcpEnabled = options?.defaultMcpEnabled ?? true
+  const mcpOverride = options?.mcpOverride
   const cwd = process.cwd()
 
   for (const { path, scope } of paths) {
@@ -106,8 +112,11 @@ export async function loadMcpConfigs(
     }
 
     for (const [name, serverConfig] of Object.entries(config.mcpServers)) {
-      if (disabledSet.has(name)) {
-        log(`Skipping MCP "${name}" (in disabled_mcps)`, { path })
+      const overrideValue = mcpOverride?.[name]
+      const isEnabled = overrideValue ?? defaultMcpEnabled
+
+      if (!isEnabled) {
+        log(`Skipping MCP "${name}" (disabled by default or mcp_override)`, { path })
         continue
       }
 
@@ -120,7 +129,7 @@ export async function loadMcpConfigs(
         continue
       }
 
-      if (serverConfig.disabled) {
+      if (serverConfig.disabled && overrideValue !== true) {
         log(`Disabling MCP server "${name}"`, { path })
         delete servers[name]
 

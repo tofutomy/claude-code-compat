@@ -2,9 +2,9 @@
 
 [English](./README.md) | [简体中文](./README.zh-cn.md)
 
-Claude Code Compat is a standalone compatibility plugin for OpenCode-compatible hosts.
+Claude Code Compat is a compatibility layer for OpenCode-compatible hosts.
 
-It provides the surfaces needed to load Claude-style MCP servers, plugins, skills, commands, agents, and hooks.
+It lets those hosts load and use Claude-style MCP servers, plugins, skills, commands, agents, and hooks without reimplementing that integration layer themselves.
 
 ## What it includes
 
@@ -90,7 +90,10 @@ Example:
 	"agents": true,
 	"mcp": true,
 	"plugins": true,
-	"disabled_mcps": ["websearch", "context7"],
+	"mcp_override": {
+		"websearch": false,
+		"context7": true
+	},
 	"plugins_override": {
 		"ralph-loop@claude-plugins-official": true,
 		"playwright@claude-plugins-official": false
@@ -100,10 +103,10 @@ Example:
 
 Behavior summary:
 
-- mcp is the master switch for Claude-style MCP loading
-- disabled_mcps only applies when mcp=true
-- plugins is the master switch for plugin-scoped assets
-- plugins_override only applies when plugins=true
+- mcp is the default value for discovered MCP servers
+- mcp_override overrides the default mcp value for matching MCP names
+- plugins is the default value for discovered plugin-scoped assets
+- plugins_override overrides the default plugins value for matching plugin names
 
 The full example lives at [examples/claude-code-compat.jsonc](./examples/claude-code-compat.jsonc).
 

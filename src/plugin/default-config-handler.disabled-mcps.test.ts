@@ -19,7 +19,7 @@ async function importFreshDefaultConfigHandlerModule(): Promise<
   return import(`./default-config-handler?test=${Date.now()}-${Math.random()}`)
 }
 
-describe("default config handler disabled_mcps", () => {
+describe("default config handler mcp and plugin overrides", () => {
   beforeEach(() => {
     mock.restore()
 
@@ -41,14 +41,17 @@ describe("default config handler disabled_mcps", () => {
     mock.restore()
   })
 
-  test("#given mcp enabled and disabled_mcps configured #when applying config #then it forwards the disabled names to the mcp loader", async () => {
+  test("#given mcp default false and mcp_override enables one server #when applying config #then it forwards the default value and overrides to the mcp loader", async () => {
     const { createDefaultConfigHandler } = await importFreshDefaultConfigHandlerModule()
 
     const handler = createDefaultConfigHandler({
       directory: process.cwd(),
       pluginConfig: {
-        mcp: true,
-        disabled_mcps: ["websearch", "context7"],
+        mcp: false,
+        mcp_override: {
+          websearch: true,
+          context7: false,
+        },
       },
     })
 
@@ -56,17 +59,25 @@ describe("default config handler disabled_mcps", () => {
 
     await handler(config)
 
-    expect(mockLoadMcpConfigs).toHaveBeenCalledWith(["websearch", "context7"])
+    expect(mockLoadMcpConfigs).toHaveBeenCalledWith({
+      defaultMcpEnabled: false,
+      mcpOverride: {
+        websearch: true,
+        context7: false,
+      },
+    })
   })
 
-  test("#given mcp disabled #when applying config #then it does not invoke the mcp loader", async () => {
+  test("#given mcp default false and no enabled override #when applying config #then it does not invoke the mcp loader", async () => {
     const { createDefaultConfigHandler } = await importFreshDefaultConfigHandlerModule()
 
     const handler = createDefaultConfigHandler({
       directory: process.cwd(),
       pluginConfig: {
         mcp: false,
-        disabled_mcps: ["websearch"],
+        mcp_override: {
+          websearch: false,
+        },
       },
     })
 
@@ -75,5 +86,30 @@ describe("default config handler disabled_mcps", () => {
     await handler(config)
 
     expect(mockLoadMcpConfigs).not.toHaveBeenCalled()
+  })
+
+  test("#given plugins default false and plugins_override enables one plugin #when applying config #then plugin discovery receives the default value and overrides", async () => {
+    const { createDefaultConfigHandler } = await importFreshDefaultConfigHandlerModule()
+
+    const handler = createDefaultConfigHandler({
+      directory: process.cwd(),
+      pluginConfig: {
+        plugins: false,
+        plugins_override: {
+          "playwright@claude-plugins-official": true,
+        },
+      },
+    })
+
+    const config: Record<string, unknown> = {}
+
+    await handler(config)
+
+    expect(mockLoadPluginCommandComponents).toHaveBeenCalledWith({
+      defaultPluginEnabled: false,
+      enabledPluginsOverride: {
+        "playwright@claude-plugins-official": true,
+      },
+    })
   })
 })

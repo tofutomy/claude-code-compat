@@ -2,9 +2,9 @@
 
 [English](./README.md) | [简体中文](./README.zh-cn.md)
 
-Claude Code Compat 是一个面向 OpenCode 兼容宿主的独立兼容插件。
+Claude Code Compat 是一个给 OpenCode 兼容宿主使用的兼容层。
 
-它提供加载 Claude 风格 MCP servers、plugins、skills、commands、agents 和 hooks 所需的能力。
+它让这些宿主可以直接接入 Claude 风格的 MCP servers、plugins、skills、commands、agents 和 hooks，不用自己重写整套加载和适配逻辑。
 
 ## 包含内容
 
@@ -90,7 +90,10 @@ bun add git+https://github.com/tofutomy/claude-code-compat.git
 	"agents": true,
 	"mcp": true,
 	"plugins": true,
-	"disabled_mcps": ["websearch", "context7"],
+	"mcp_override": {
+		"websearch": false,
+		"context7": true
+	},
 	"plugins_override": {
 		"ralph-loop@claude-plugins-official": true,
 		"playwright@claude-plugins-official": false
@@ -100,10 +103,10 @@ bun add git+https://github.com/tofutomy/claude-code-compat.git
 
 行为摘要：
 
-- `mcp` 是 Claude 风格 MCP 加载的总开关
-- `disabled_mcps` 只会在 `mcp=true` 时生效
-- `plugins` 是 plugin 作用域资产的总开关
-- `plugins_override` 只会在 `plugins=true` 时生效
+- `mcp` 是发现到的 MCP 的默认值
+- `mcp_override` 会按名称覆盖 `mcp` 默认值
+- `plugins` 是发现到的 plugin 作用域资产的默认值
+- `plugins_override` 会按名称覆盖 `plugins` 默认值
 
 完整示例见 [examples/claude-code-compat.jsonc](./examples/claude-code-compat.jsonc)。
 

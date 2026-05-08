@@ -32,16 +32,19 @@ export function createDefaultConfigHandler(args: {
   const { pluginConfig } = args
 
   return async (config: OpenCodeConfigRecord): Promise<void> => {
-    const includePlugins = pluginConfig.plugins ?? true
+    const defaultPluginEnabled = pluginConfig.plugins ?? true
     const includeCommands = pluginConfig.commands ?? true
     const includeSkills = pluginConfig.skills ?? true
     const includeAgents = pluginConfig.agents ?? true
-    const includeMcp = pluginConfig.mcp ?? true
+    const defaultMcpEnabled = pluginConfig.mcp ?? true
+    const mcpOverride = pluginConfig.mcp_override
+    const shouldLoadConfiguredMcp = defaultMcpEnabled || Object.values(mcpOverride ?? {}).some(Boolean)
 
-    const shouldLoadPluginComponents = includeCommands || includeSkills || includeAgents
+    const shouldLoadPluginComponents = includeCommands || includeSkills || includeAgents || defaultMcpEnabled
 
     const pluginComponents = shouldLoadPluginComponents
       ? await loadPluginCommandComponents({
+          defaultPluginEnabled,
           enabledPluginsOverride: pluginConfig.plugins_override,
         })
       : {
@@ -58,7 +61,7 @@ export function createDefaultConfigHandler(args: {
 
       config.agent = {
         ...nonPluginAgents,
-        ...(includePlugins ? pluginAgents : {}),
+        ...pluginAgents,
         ...existingAgents,
       }
     }
@@ -67,16 +70,21 @@ export function createDefaultConfigHandler(args: {
       const existingCommands = (config.command as Record<string, unknown> | undefined) ?? {}
 
       config.command = {
-        ...(includeCommands && includePlugins ? pluginComponents.commands : {}),
-        ...(includeSkills && includePlugins ? pluginComponents.skills : {}),
+        ...(includeCommands ? pluginComponents.commands : {}),
+        ...(includeSkills ? pluginComponents.skills : {}),
         ...existingCommands,
       }
     }
 
-    if (includeMcp) {
+    if (shouldLoadConfiguredMcp || defaultMcpEnabled) {
       const existingMcp = (config.mcp as Record<string, unknown> | undefined) ?? {}
-      const mcpResult = await loadMcpConfigs(pluginConfig.disabled_mcps ?? [])
-      const pluginMcpServers = includePlugins
+      const mcpResult = shouldLoadConfiguredMcp
+        ? await loadMcpConfigs({
+            defaultMcpEnabled,
+            mcpOverride,
+          })
+        : { servers: {}, loadedServers: [] }
+      const pluginMcpServers = defaultMcpEnabled
         ? await loadPluginMcpServers(pluginComponents.plugins)
         : {}
 

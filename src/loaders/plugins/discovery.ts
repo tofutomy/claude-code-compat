@@ -134,6 +134,7 @@ function isPluginEnabled(
   pluginKey: string,
   settingsEnabledPlugins: Record<string, boolean> | undefined,
   overrideEnabledPlugins: Record<string, boolean> | undefined,
+  defaultEnabled: boolean,
 ): boolean {
   if (overrideEnabledPlugins && pluginKey in overrideEnabledPlugins) {
     return overrideEnabledPlugins[pluginKey]
@@ -143,7 +144,7 @@ function isPluginEnabled(
     return settingsEnabledPlugins[pluginKey]
   }
 
-  return true
+  return defaultEnabled
 }
 
 function v3EntryToInstallation(entry: InstalledPluginEntryV3): PluginInstallation {
@@ -294,6 +295,7 @@ export function discoverInstalledPlugins(options?: PluginLoaderOptions): PluginL
 
   const settingsEnabledPlugins = settings?.enabledPlugins
   const overrideEnabledPlugins = options?.enabledPluginsOverride
+  const defaultPluginEnabled = options?.defaultPluginEnabled ?? true
   const pluginManifestLoader = options?.loadPluginManifestOverride ?? loadPluginManifest
   const cwd = process.cwd()
 
@@ -302,7 +304,7 @@ export function discoverInstalledPlugins(options?: PluginLoaderOptions): PluginL
       continue
     }
 
-    if (!isPluginEnabled(pluginKey, settingsEnabledPlugins, overrideEnabledPlugins)) {
+    if (!isPluginEnabled(pluginKey, settingsEnabledPlugins, overrideEnabledPlugins, defaultPluginEnabled)) {
       log(`Plugin disabled: ${pluginKey}`)
       continue
     }
