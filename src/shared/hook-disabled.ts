@@ -1,0 +1,19 @@
+import type { ClaudeHookEvent, PluginHookConfig } from "../hooks/types"
+
+export function isHookDisabled(config: PluginHookConfig, hookType: ClaudeHookEvent): boolean {
+  const { disabledHooks } = config
+
+  if (disabledHooks === undefined) {
+    return false
+  }
+
+  if (disabledHooks === true) {
+    return true
+  }
+
+  if (Array.isArray(disabledHooks)) {
+    return disabledHooks.includes(hookType)
+  }
+
+  return false
+}

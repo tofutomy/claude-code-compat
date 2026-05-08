@@ -1,0 +1,1 @@
+Reserved for extracted plugin, skill, and command compatibility loaders.

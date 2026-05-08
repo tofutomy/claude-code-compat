@@ -1,0 +1,34 @@
+import type { PluginInput } from "@opencode-ai/plugin"
+
+import {
+  createChatMessageHandler,
+} from "./handlers/chat-message-handler"
+import { createPreCompactHandler } from "./handlers/pre-compact-handler"
+import {
+  createSessionEventHandler,
+  disposeSessionEventHandler,
+} from "./handlers/session-event-handler"
+import { createToolExecuteAfterHandler } from "./handlers/tool-execute-after-handler"
+import { createToolExecuteBeforeHandler } from "./handlers/tool-execute-before-handler"
+import type {
+  ClaudeHooksContextCollector,
+  ClaudeHooksHookFactoryResult,
+} from "./host-interfaces"
+import type { PluginHookConfig } from "./types"
+
+export function createClaudeCodeHooksHook(
+  ctx: PluginInput,
+  config: PluginHookConfig = {},
+  contextCollector?: ClaudeHooksContextCollector,
+): ClaudeHooksHookFactoryResult {
+  return {
+    "experimental.session.compacting": createPreCompactHandler(ctx, config),
+    "chat.message": createChatMessageHandler(ctx, config, contextCollector),
+    "tool.execute.before": createToolExecuteBeforeHandler(ctx, config),
+    "tool.execute.after": createToolExecuteAfterHandler(ctx, config),
+    event: createSessionEventHandler(ctx, config, contextCollector),
+    dispose: (): void => {
+      disposeSessionEventHandler(contextCollector)
+    },
+  }
+}

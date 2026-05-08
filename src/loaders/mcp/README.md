@@ -1,0 +1,1 @@
+Reserved for extracted MCP compatibility loaders.

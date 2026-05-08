@@ -1,0 +1,11 @@
+// plugins 子模块当前先暴露“发现 + commands/skills”这条已迁移链路。
+export * from "./types"
+export * from "./scope-filter"
+export * from "./discovery"
+export * from "./command-loader"
+export * from "./skill-loader"
+export * from "./agent-loader"
+export * from "./plugin-path-resolver"
+export * from "./hook-loader"
+export * from "./mcp-server-loader"
+export * from "./loader"

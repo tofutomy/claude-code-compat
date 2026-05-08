@@ -1,0 +1,21 @@
+{
+  // Master switches
+  "hooks": true,
+  "commands": true,
+  "skills": true,
+  "agents": true,
+  "mcp": true,
+  "plugins": true,
+
+  // Only used when mcp=true
+  "disabled_mcps": [
+    "websearch",
+    "context7"
+  ],
+
+  // Only used when plugins=true
+  "plugins_override": {
+    "ralph-loop@claude-plugins-official": true,
+    "playwright@claude-plugins-official": false
+  }
+}

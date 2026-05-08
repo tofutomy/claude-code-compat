@@ -1,0 +1,1 @@
+Reserved for extracted Claude-compatible session state helpers.
