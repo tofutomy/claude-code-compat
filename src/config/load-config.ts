@@ -1,5 +1,6 @@
 import type { PluginInput } from "@opencode-ai/plugin"
 
+import { log } from "../shared/logger"
 import {
   ClaudeCodeCompatConfigSchema,
   type ClaudeCodeCompatConfig,
@@ -11,11 +12,19 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export function parseClaudeCodeCompatConfig(
   rawConfig: unknown,
+  source = "claude-code-compat config",
 ): ClaudeCodeCompatConfig {
   // 配置解析失败时返回空对象而不是抛错，
   // 这样独立包可以逐步接入，不会因为宿主额外字段直接中断加载流程。
   const result = ClaudeCodeCompatConfigSchema.safeParse(rawConfig)
   if (!result.success) {
+    log("[config] invalid claude-code-compat config", {
+      source,
+      issues: result.error.issues.map((issue) => ({
+        path: issue.path.join("."),
+        message: issue.message,
+      })),
+    })
     return {}
   }
 
@@ -33,10 +42,10 @@ export function getClaudeCodeCompatConfig(
   }
 
   if (isRecord(rawConfig.claude_code)) {
-    return parseClaudeCodeCompatConfig(rawConfig.claude_code)
+    return parseClaudeCodeCompatConfig(rawConfig.claude_code, "host config claude_code")
   }
 
-  return parseClaudeCodeCompatConfig(rawConfig)
+  return parseClaudeCodeCompatConfig(rawConfig, "host config")
 }
 
 export function getClaudeCodeCompatConfigFromPluginInput(

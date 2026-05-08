@@ -120,6 +120,8 @@ import {
 } from "claude-code-compat"
 ```
 
+The package root intentionally exposes a small stable surface. Internal hooks, todo storage helpers, session state, and other low-level implementation details are not part of the public root API.
+
 ## Development
 
 ```bash

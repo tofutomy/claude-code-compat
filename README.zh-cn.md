@@ -120,6 +120,8 @@ import {
 } from "claude-code-compat"
 ```
 
+package 根入口刻意只暴露一小组稳定 API。内部 hooks、todo 存储辅助函数、session 状态以及其他底层实现细节，不属于公开的根 API。
+
 ## 开发
 
 ```bash

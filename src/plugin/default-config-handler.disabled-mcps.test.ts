@@ -23,8 +23,11 @@ describe("default config handler disabled_mcps", () => {
   beforeEach(() => {
     mock.restore()
 
-    mock.module("../index", () => ({
+    mock.module("../loaders/mcp/loader", () => ({
       loadMcpConfigs: mockLoadMcpConfigs,
+    }))
+
+    mock.module("../loaders/plugins", () => ({
       loadPluginCommandComponents: mockLoadPluginCommandComponents,
       loadPluginMcpServers: mockLoadPluginMcpServers,
     }))

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { parseJsoncSafe } from "../shared/jsonc-parser"
+import { log } from "../shared/logger"
 import { getOpenCodeConfigDir } from "../shared/opencode-config-dir"
 import {
   parseClaudeCodeCompatConfig,
@@ -39,11 +40,19 @@ function readConfigFile(configPath: string): ClaudeCodeCompatConfig {
     const content = readFileSync(configPath, "utf-8")
     const parseResult = parseJsoncSafe<Record<string, unknown>>(content)
     if (!parseResult.data) {
+      log("[config] failed to parse claude-code-compat config file", {
+        path: configPath,
+        errors: parseResult.errors,
+      })
       return {}
     }
 
-    return parseClaudeCodeCompatConfig(parseResult.data)
-  } catch {
+    return parseClaudeCodeCompatConfig(parseResult.data, `config file ${configPath}`)
+  } catch (error) {
+    log("[config] failed to read claude-code-compat config file", {
+      path: configPath,
+      error,
+    })
     return {}
   }
 }

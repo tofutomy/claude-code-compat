@@ -1,9 +1,9 @@
+import { type ClaudeCodeCompatConfig } from "../config/schema"
+import { loadMcpConfigs } from "../loaders/mcp/loader"
 import {
-  loadMcpConfigs,
   loadPluginCommandComponents,
   loadPluginMcpServers,
-  type ClaudeCodeCompatConfig,
-} from "../index"
+} from "../loaders/plugins"
 
 type OpenCodeConfigRecord = Record<string, unknown>
 
