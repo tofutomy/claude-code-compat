@@ -1,4 +1,5 @@
 node_modules/
-dist/
+# GitHub source installs need prebuilt dist/ in the repository because some hosts
+# fetch the repository contents directly and do not run prepare/build hooks.
 *.log
 .claude/

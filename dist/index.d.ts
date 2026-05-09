@@ -1,0 +1,11 @@
+export { createClaudeCodeCompatPlugin, createClaudeCodeCompatPluginModule, } from "./plugin/server";
+export { mergeClaudeCodeCompatHooks } from "./plugin/interface";
+export { ClaudeCodeCompatConfigSchema, type ClaudeCodeCompatConfig, } from "./config/schema";
+export { getClaudeCodeCompatConfig, parseClaudeCodeCompatConfig, } from "./config/load-config";
+export { getSystemMcpServerNames, loadMcpConfigs, } from "./loaders/mcp/loader";
+export { discoverInstalledPlugins, loadPluginCommands, } from "./loaders/plugins";
+export type { McpServerConfig, } from "./loaders/mcp/types";
+export type { CommandDefinition, LoadedPlugin, PluginLoadResult, } from "./loaders/plugins/types";
+export type { ClaudeCodeCompatPluginFactoryArgs, ClaudeCodeCompatPluginModule, } from "./types";
+declare const defaultPluginModule: import("./types").ClaudeCodeCompatPluginModule;
+export default defaultPluginModule;

@@ -22,54 +22,33 @@ Claude Code Compat 是一个给 OpenCode 兼容宿主使用的兼容层。
 - 与本 package 无关的内置工具扩展
 - 不属于本 package 范围的 Anthropic 专用调优 hooks
 
-## 安装
+## 在 OpenCode 中安装
 
-### 1. 安装 Bun
+当前优先支持通过 GitHub 源安装到宿主里，npm 包安装路径后续再支持。
 
-先按照 Bun 官方安装文档完成安装：
-
-https://bun.sh/docs/installation
-
-### 2. 如果你要使用 `git+https://` 安装，先安装 Git
-
-如果你使用 `github:tofutomy/claude-code-compat` 这种 GitHub 简写安装，Bun 可以直接解析。
-
-如果你使用 `git+https://github.com/tofutomy/claude-code-compat.git` 这种原始 Git URL 安装，请先确认你的环境已经安装 Git，并且命令行里可以直接使用。
-
-Windows 下最直接的方式是安装 Git for Windows：
-
-https://git-scm.com/download/win
-
-### 3. 从 GitHub 安装 package
-
-```bash
-bun add github:tofutomy/claude-code-compat
-```
-
-也可以使用：
-
-```bash
-bun add git+https://github.com/tofutomy/claude-code-compat.git
-```
-
-宿主预期提供的 peerDependencies：
-
-- @opencode-ai/plugin
-- zod
-
-## 在 OpenCode 中注册
-
-安装完成后，把这个 package 加到你的 OpenCode 配置中：
+把 GitHub 源直接写进你的 OpenCode 配置：
 
 ```json
 {
 	"plugin": [
-		"claude-code-compat"
+		"github:tofutomy/claude-code-compat"
+	]
+}
+```
+
+也可以使用：
+
+```json
+{
+	"plugin": [
+		"git+https://github.com/tofutomy/claude-code-compat.git"
 	]
 }
 ```
 
 示例文件见 [examples/opencode.json](./examples/opencode.json)。
+
+有些宿主在走 GitHub 源安装时会直接读取仓库内容，而不会执行 `prepare` 或构建步骤，所以这个仓库会保留预构建的 `dist/` 产物来支持这条安装路径。
 
 ## 配置
 

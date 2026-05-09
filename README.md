@@ -22,54 +22,33 @@ It lets those hosts load and use Claude-style MCP servers, plugins, skills, comm
 - unrelated built-in tool expansion
 - Anthropic-only tuning hooks that are outside this package scope
 
-## Install
+## Install in OpenCode
 
-### 1. Install Bun
+Current host installation support is GitHub-source based. npm package installation can be added later.
 
-Follow the official Bun installation guide for your platform:
-
-https://bun.sh/docs/installation
-
-### 2. Install Git if you need `git+https://` installs
-
-If you install from a GitHub shorthand such as `github:tofutomy/claude-code-compat`, Bun can resolve it directly.
-
-If you install from a raw Git URL such as `git+https://github.com/tofutomy/claude-code-compat.git`, make sure Git is installed and available in your shell first.
-
-On Windows, the simplest path is installing Git for Windows:
-
-https://git-scm.com/download/win
-
-### 3. Add the package from GitHub
-
-```bash
-bun add github:tofutomy/claude-code-compat
-```
-
-Alternative:
-
-```bash
-bun add git+https://github.com/tofutomy/claude-code-compat.git
-```
-
-Expected peer dependencies:
-
-- @opencode-ai/plugin
-- zod
-
-## Register in OpenCode
-
-After installation, add the package to your OpenCode config:
+Add the GitHub source directly to your OpenCode config:
 
 ```json
 {
 	"plugin": [
-		"claude-code-compat"
+		"github:tofutomy/claude-code-compat"
+	]
+}
+```
+
+Alternative:
+
+```json
+{
+	"plugin": [
+		"git+https://github.com/tofutomy/claude-code-compat.git"
 	]
 }
 ```
 
 An example file is available at [examples/opencode.json](./examples/opencode.json).
+
+GitHub-source installs in some hosts load the repository contents directly, so this repository keeps a prebuilt `dist/` output for that path.
 
 ## Configure
 

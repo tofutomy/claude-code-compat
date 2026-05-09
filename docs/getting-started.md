@@ -1,51 +1,32 @@
 # Getting Started
 
-## 1. Install Bun
+## 1. Register the GitHub source
 
-Follow the official Bun installation guide for your platform:
+Current installation support is GitHub-source based.
 
-https://bun.sh/docs/installation
-
-## 2. Install Git if you use raw Git URLs
-
-If you install from `github:tofutomy/claude-code-compat`, Bun can resolve the GitHub source directly.
-
-If you install from `git+https://github.com/tofutomy/claude-code-compat.git`, install Git first and make sure it is available in your shell.
-
-On Windows, install Git for Windows:
-
-https://git-scm.com/download/win
-
-## 3. Install the package from GitHub
-
-```bash
-bun add github:tofutomy/claude-code-compat
-```
-
-Alternative:
-
-```bash
-bun add git+https://github.com/tofutomy/claude-code-compat.git
-```
-
-Peer dependencies expected by the host environment:
-
-- @opencode-ai/plugin
-- zod
-
-## 4. Register the plugin
-
-Add the package to your OpenCode config:
+Add the GitHub source directly to your OpenCode config:
 
 ```json
 {
   "plugin": [
-    "claude-code-compat"
+    "github:tofutomy/claude-code-compat"
   ]
 }
 ```
 
-## 5. Add compat config
+Alternative:
+
+```json
+{
+  "plugin": [
+    "git+https://github.com/tofutomy/claude-code-compat.git"
+  ]
+}
+```
+
+Some hosts load the repository contents directly for GitHub-source installs, so this repository keeps a prebuilt `dist/` output for that path.
+
+## 2. Add compat config
 
 Create one of these files:
 

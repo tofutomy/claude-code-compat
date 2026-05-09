@@ -1,0 +1,16 @@
+export declare const CLAUDE_CODE_COMPAT_HOOK_NAMES: readonly ["chat.message", "event", "tool.execute.before", "tool.execute.after", "experimental.chat.messages.transform", "experimental.session.compacting"];
+export type ClaudeCodeCompatHookName = (typeof CLAUDE_CODE_COMPAT_HOOK_NAMES)[number];
+export declare function isClaudeCodeCompatHookName(hookName: string): hookName is ClaudeCodeCompatHookName;
+export * from "./types";
+export * from "./config";
+export * from "./config-loader";
+export * from "./plugin-config";
+export * from "./execute-http-hook";
+export * from "./dispatch-hook";
+export * from "./pre-tool-use";
+export * from "./post-tool-use";
+export * from "./user-prompt-submit";
+export * from "./stop";
+export * from "./pre-compact";
+export * from "./host-interfaces";
+export * from "./claude-code-hooks-hook";
