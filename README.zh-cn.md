@@ -14,13 +14,6 @@ Claude Code Compat 是一个给 OpenCode 兼容宿主使用的兼容层。
 - Claude 风格 hook 执行链
 - 可直接加载的默认 PluginModule 入口
 
-## 不包含内容
-
-- team-mode
-- background agents
-- OpenClaw
-- 与本 package 无关的内置工具扩展
-- 不属于本 package 范围的 Anthropic 专用调优 hooks
 
 ## 在 OpenCode 中安装
 

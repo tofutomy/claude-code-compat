@@ -14,13 +14,6 @@ It lets those hosts load and use Claude-style MCP servers, plugins, skills, comm
 - Claude-style hook execution chain
 - a default PluginModule entry for direct host loading
 
-## What it does not include
-
-- team-mode
-- background agents
-- OpenClaw
-- unrelated built-in tool expansion
-- Anthropic-only tuning hooks that are outside this package scope
 
 ## Install in OpenCode
 
