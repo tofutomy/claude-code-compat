@@ -1,10 +1,9 @@
 # 会话交接与项目速览
 
-本文档面向新开的 VS Code/Copilot 会话，目标是在最短时间内说明这个仓库是什么、主入口在哪里、目录各自负责什么、最近哪些语义已经变化，以及下一次接手时应该先看哪里。
+本文档面向新开的 Agent 会话，目标是在最短时间内说明这个仓库是什么、主入口在哪里、目录各自负责什么、最近哪些语义已经变化，以及下一次接手时应该先看哪里。
 
 ## 一句话理解项目
 
-- 仓库路径：F:/AI/claude-code-compat
 - 包名：claude-code-compat
 - 项目定位：给 OpenCode 兼容宿主使用的兼容层，让宿主能直接加载 Claude 风格的 MCP、plugins、skills、commands、agents 和 hooks
 - 运行形态：既能作为默认导出的 PluginModule 被宿主直接加载，也暴露一小组稳定库 API 供外部调用
@@ -251,7 +250,6 @@ schema 校验失败时只记录日志并回退为空对象，不抛异常。这�
 ## 可以直接复制给新会话的最短上下文
 
 ```md
-仓库是 F:/AI/claude-code-compat。
 
 这是一个给 OpenCode 兼容宿主使用的兼容层，默认导出 PluginModule，也暴露少量稳定库 API。
 
