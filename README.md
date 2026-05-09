@@ -108,6 +108,10 @@ Behavior summary:
 - plugins is the default value for discovered plugin-scoped assets
 - plugins_override overrides the default plugins value for matching plugin names
 
+Recommendation:
+
+- Prefer on-demand loading and keep the default config as small as possible. A practical default is to set mcp=false and plugins=false, then enable only the entries you actually need through mcp_override and plugins_override.
+
 The full example lives at [examples/claude-code-compat.jsonc](./examples/claude-code-compat.jsonc).
 
 ## Use as a library

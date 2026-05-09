@@ -51,3 +51,12 @@ Entries listed here override the top-level plugins value for matching plugin nam
 - mcp_override overrides the default mcp value for matching MCP names.
 - plugins provides the default enabled state for discovered plugin-scoped assets.
 - plugins_override overrides the default plugins value for matching plugin names.
+
+## Recommended loading strategy
+
+Prefer on-demand loading and keep the default surface as small as possible.
+
+- If you only need a few MCP servers, set mcp to false and enable only the required entries in mcp_override.
+- If you only need a few plugins, set plugins to false and enable only the required entries in plugins_override.
+- Leave commands, skills, agents, and hooks disabled when the current project does not need them.
+- Start from the smallest working config, then add individual capabilities as needed.

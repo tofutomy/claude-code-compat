@@ -108,6 +108,10 @@ bun add git+https://github.com/tofutomy/claude-code-compat.git
 - `plugins` 是发现到的 plugin 作用域资产的默认值
 - `plugins_override` 会按名称覆盖 `plugins` 默认值
 
+建议：
+
+- 优先按需加载，尽量把默认加载面收小。比较实用的默认策略是把 `mcp=false`、`plugins=false`，然后只通过 `mcp_override` 和 `plugins_override` 打开当前真正需要的项。
+
 完整示例见 [examples/claude-code-compat.jsonc](./examples/claude-code-compat.jsonc)。
 
 ## 作为库使用
